@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Training artifacts (large; publish via Hugging Face Hub instead)
+outputs/
+qwen-1.5b-sft-checkpoint/
+my-qwen-lora-adapter/
+my-standalone-qwen*/
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Local caches / secrets
+.cache/
+.env
+wandb/
+.vscode/
+.DS_Store
+
+# Original scratch notebook (cleaned copy lives in notebooks/)
+/Train.ipynb
+
+# Regenerate with: python -m qwen_sft.prepare_no_robots
+data/no_robots/

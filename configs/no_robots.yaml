@@ -1,0 +1,31 @@
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  local_files_only: false   # set true to use only the local HF cache
+
+data:
+  train_file: data/no_robots/train.jsonl
+  eval_file: data/no_robots/eval.jsonl
+  eval_fraction: 0          # unused: eval_file is set
+  max_length: 512           # keep 512-1024 on 6GB VRAM
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# Mixed precision is picked automatically: bf16 if the GPU supports it, else fp16.
+training:
+  output_dir: outputs/no_robots/checkpoints
+  adapter_dir: outputs/no_robots/adapter
+  merged_dir: outputs/no_robots/merged
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4   # effective batch size 4
+  gradient_checkpointing: true
+  learning_rate: 2.0e-4
+  num_train_epochs: 1
+  logging_steps: 10
+  optim: paged_adamw_8bit
+  save_strategy: epoch             # evaluation runs on the same schedule
+  save_total_limit: 2
+  seed: 42

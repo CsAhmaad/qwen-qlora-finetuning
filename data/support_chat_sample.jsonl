@@ -1,0 +1,2 @@
+{"messages": [{"role": "system", "content": "You are a concise customer support assistant."}, {"role": "user", "content": "How many days do I have to return an item?"}, {"role": "assistant", "content": "You can return any unused item with original tags within 7 days of delivery."}]}
+{"messages": [{"role": "system", "content": "You are a concise customer support assistant."}, {"role": "user", "content": "How are Cash on Delivery refunds sent?"}, {"role": "assistant", "content": "COD refunds are sent via EasyPaisa, JazzCash, or bank transfer within 5 business days."}]}

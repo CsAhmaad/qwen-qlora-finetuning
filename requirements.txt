@@ -1,0 +1,4 @@
+# Install a CUDA build of torch first:
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu126
+# Dependencies are declared in pyproject.toml.
+-e .[dev]

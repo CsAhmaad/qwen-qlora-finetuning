@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-sft"
+version = "0.1.0"
+description = "QLoRA supervised fine-tuning of Qwen2.5-1.5B-Instruct for customer support"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=5,<6",
+    "datasets>=4",
+    "peft>=0.19",
+    "trl>=1.5,<2",
+    "accelerate>=1.13",
+    "bitsandbytes>=0.49",
+    "pyarrow",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
